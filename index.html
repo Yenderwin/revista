@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mi Revista Interactiva</title>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <style>
+        body { background-color: #333; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { width: 900px; height: 600px; }
+        .page { background-size: cover; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+<div class="container" id="book">
+    <div class="page" style="background-image: url('pags/0.png')"></div>
+    <div class="page" style="background-image: url('pags/1.png')"></div>
+    <div class="page" style="background-image: url('pags/2.png')"></div>
+    <div class="page" style="background-image: url('pags/3.png')"></div>
+</div>
+
+<script>
+    const pageFlip = new St.PageFlip(document.getElementById('book'), {
+        width: 450, // ancho de una página
+        height: 600, // alto de una página
+        showCover: true // la primera página es la portada
+    });
+    pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+</script>
+
+</body>
+</html>
